@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+
+        <!-- Console appender: огноо, thread, түвшин, анги:мөр, мессеж -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %c{1}:%L - %msg%n"/>
+        </Console>
+
+        <!-- RollingFile: өдөр бүр эсвэл 1MB тутамд файл солигдоно (Даалгавар 1.1) -->
+        <RollingFile name="RollingFile"
+                     fileName="logs/app.log"
+                     filePattern="logs/app-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="%d{ISO8601} [%t] %-5level %c{1}:%L - %msg%n"/>
+            <Policies>
+                <!-- Өдөр бүр шинэ файл -->
+                <TimeBasedTriggeringPolicy/>
+                <!-- 1MB тутамд файл солих — Даалгавар 1.1 -->
+                <SizeBasedTriggeringPolicy size="1MB"/>
+            </Policies>
+            <!-- Хамгийн ихдээ 10 архив хадгална -->
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+
+    </Appenders>
+
+    <Loggers>
+        <Root level="debug">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFile"/>
+        </Root>
+    </Loggers>
+</Configuration>
